@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">ДОГОВОР КУПЛИ-ПРОДАЖИ НЕДВИЖИМОСТИ</h1>
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a href="/orderings">Назад</a></span>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-properties" id="properties-section">
+    <div class="container px-md-5 text-dark">
+
+        <button type="button" class="btn btn-primary w-100 mb-5" onclick="generatePDF()">Сформировать PDF</button>
+
+        <div id="generatePDF" class="p-3">
+
+            <p class="lead m-0">
+                ДОГОВОР АРЕНДЫ НЕДВИЖИМОСТИ г. _____________ «» __________ 20 г.
+            </p>
+            <p class="lead m-0">
+                Арендодатель: _____________ (ФИО) Паспорт: _____________ Адрес: _____________
+            </p>
+            <p class="lead m-0">
+                Арендатор: _____________ (ФИО) Паспорт: _____________ Адрес: _____________
+            </p>
+            <p class="lead m-0">
+                Предмет договора: Арендодатель передает Арендатору в временное пользование недвижимое имущество:
+            </p>
+            <p class="lead m-0">
+                Тип ремонта: <span th:text="${ordering.estate.repair.name}"></span>
+            </p>
+            <p class="lead m-0">
+                Адрес: <span th:text="${ordering.estate.address}"></span>
+            </p>
+            <p class="lead m-0">
+                Количество комнат: <span th:text="${ordering.estate.room}"></span> кв.м
+            </p>
+            <p class="lead m-0">
+                Кадастровый номер: <span th:text="${ordering.id}"></span>
+            </p>
+            <p class="lead m-0">
+                Срок аренды: Договор заключается сроком на
+            </p>
+            <p class="lead m-0">
+                Арендная плата и порядок расчетов: Арендатор обязуется ежемесячно оплачивать аренду в размере
+                <span th:text="${ordering.estate.price}"></span> рублей. Оплата производится _____________ (наличным/безналичным способом) до «___» числа
+                каждого месяца.
+            </p>
+            <p class="lead m-0">
+                Обязательства сторон:
+            </p>
+            <p class="lead m-0">
+                Арендатор обязуется:
+            </p>
+            <p class="lead m-0">
+                Соблюдать чистоту и порядок в арендуемом помещении.
+            </p>
+            <p class="lead m-0">
+                Использовать имущество бережно, не допуская его порчи.
+            </p>
+            <p class="lead m-0">
+                Допускать Арендодателя или его представителя для проверки состояния недвижимости не чаще 1 раза в месяц
+                по предварительному согласованию.
+            </p>
+            <p class="lead m-0">
+                В случае нанесения ущерба имуществу, компенсировать его стоимость.
+            </p>
+            <p class="lead m-0">
+                Арендодатель обязуется:
+            </p>
+            <p class="lead m-0">
+                Передать недвижимость в надлежащем состоянии.
+            </p>
+            <p class="lead m-0">
+                Не вмешиваться в личное пространство Арендатора без уважительных причин.
+            </p>
+            <p class="lead m-0">
+                В случае необходимости ремонта, проводить его своевременно.
+            </p>
+            <p class="lead m-0">
+                Расторжение договора: Договор может быть расторгнут по соглашению сторон или в одностороннем порядке при
+                грубом нарушении его условий.
+            </p>
+            <p class="lead m-0">
+                Подписи сторон: Арендодатель: ______________ Арендатор: ______________
+            </p>
+            <p class="lead m-0">
+                Компания ООО StayHome подтверждает участие в оформлении аренды и готова предоставить юридическое
+                сопровождение.
+            </p>
+
+
+        </div>
+
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    function generatePDF() {
+        html2pdf(document.getElementById('generatePDF'));
+    }
+</script>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

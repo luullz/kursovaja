@@ -1,0 +1,57 @@
+<div class="py-1 bg-black top">
+    <div class="container">
+        <div class="row no-gutters d-flex align-items-start align-items-center px-md-0">
+            <div class="col-lg-12 d-block">
+                <div class="row d-flex">
+                    <div class="col-md pr-4 d-flex topper align-items-center">
+                        <div class="icon mr-2 d-flex justify-content-center align-items-center"><span
+                                class="icon-phone2"></span></div>
+                        <span class="text">+375 99 999 99 99</span>
+                    </div>
+                    <div class="col-md pr-4 d-flex topper align-items-center justify-content-end">
+                        <div class="icon mr-2 d-flex justify-content-center align-items-center"><span
+                                class="icon-paper-plane"></span></div>
+                        <span class="text">stayhome@email.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light site-navbar-target"
+     id="ftco-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="/">Stayhome</a>
+        <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
+                data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="oi oi-menu"></span> Menu
+        </button>
+
+        <div class="collapse navbar-collapse" id="ftco-nav">
+
+            <ul class="navbar-nav nav mx-auto">
+
+                <li class="nav-item"><a href="/" class="nav-link"><span>Главная</span></a></li>
+                <li class="nav-item"><a href="/estates" class="nav-link"><span>Недвижимость</span></a></li>
+
+                <li th:if="${role == 'USER' or role == 'MANAGER'}" class="nav-item"><a href="/orderings" class="nav-link"><span>Заявки</span></a></li>
+
+                <li th:if="${role == 'MANAGER' or role == 'ADMIN'}" class="nav-item"><a href="/stats" class="nav-link"><span>Аналитика</span></a></li>
+
+                <li th:if="${role == 'ADMIN'}" class="nav-item"><a href="/users" class="nav-link"><span>Аккаунты</span></a></li>
+
+                <li class="nav-item"><a href="/reviews" class="nav-link"><span>Отзывы</span></a></li>
+            </ul>
+
+            <ul class="navbar-nav nav">
+                <li th:if="${role != 'NOT'}" class="nav-item"><a href="/logout" class="nav-link"><span>Выход</span></a></li>
+
+                <li th:if="${role == 'NOT'}" class="nav-item"><a href="/login" class="nav-link"><span>Вход</span></a></li>
+                <li th:if="${role == 'NOT'}" class="nav-item"><a href="/reg" class="nav-link"><span>Регистрация</span></a></li>
+            </ul>
+
+
+        </div>
+    </div>
+</nav>

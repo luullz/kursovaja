@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">Аккаунты</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+
+    <form th:each="i : ${users}" th:if="${i.id != user.id}" th:action="${'/users/' + i.id + '/update'}" method="post"
+          class="row ftco-animate">
+        <div class="col-12 col-lg mb-2">
+            <input type="text" readonly class="form-control" th:value="${i.username}">
+        </div>
+        <div class="col-12 col-lg mb-2">
+            <select name="role" class="form-control" required>
+                <option th:each="r : ${roles}" th:value="${r}" th:label="${r.name}" th:selected="${r == i.role}"></option>
+            </select>
+        </div>
+        <div class="col-12 col-lg-auto mb-2">
+            <button type="submit" class="btn btn-success w-100 h-100">Обновить</button>
+        </div>
+        <div class="col-12 col-lg-auto mb-2">
+            <a th:href="${'/users/' + i.id + '/delete'}"
+               class="btn btn-danger h-100 d-flex align-items-center justify-content-center">Удалить</a>
+        </div>
+    </form>
+
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

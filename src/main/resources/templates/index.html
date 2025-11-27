@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap js-fullheight" style="background-image: url('/img/bg_2.jpg');" data-section="home"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-center justify-content-start"
+             data-scrollax-parent="true">
+            <div class="col-md-5 ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                <h1 class="mb-5" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
+                    Найди дом где захочется
+                </h1>
+                <p class="mb-5" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-services-2 bg-light" id="services-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-12 heading-section text-center ftco-animate">
+                <h2 class="mb-4">Наши услуги</h2>
+                <p>
+                    Atque, commodi ducimus ea earum esse expedita explicabo, fugiat illo ipsa ipsam itaque numquam
+                    perferendis porro quidem recusandae, sint suscipit voluptas voluptatibus!
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block">
+                    <div class="icon justify-content-center align-items-center d-flex"><span
+                            class="flaticon-pin"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">Найдем место в любой точке мира</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block mt-lg-5 pt-lg-4">
+                    <div class="icon justify-content-center align-items-center d-flex"><span
+                            class="flaticon-detective"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">У нас есть агенты</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block">
+                    <div class="icon justify-content-center align-items-center d-flex"><span
+                            class="flaticon-house"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">Купля и аренда современной недвижимости</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block mt-lg-5 pt-lg-4">
+                    <div class="icon justify-content-center align-items-center d-flex"><span
+                            class="flaticon-purse"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">Лучшая цена</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-properties" id="properties-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-12 heading-section text-center ftco-animate">
+                <h2 class="mb-4">Наша недвижимость</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="carousel-properties owl-carousel">
+                    <div class="item">
+                        <div class="properties ftco-animate">
+                            <div class="img">
+                                <img src="/img/work-1.jpg" class="img-fluid" alt="Colorlib Template">
+                            </div>
+                            <div class="desc">
+                                <div class="text bg-primary d-flex text-center align-items-center justify-content-center"
+                                     style="height: 65px;width: 65px;">
+                                    <span>Продажа</span>
+                                </div>
+                                <div class="d-flex pt-5">
+                                    <h3><a href="/">Апартаменты</a></h3>
+                                </div>
+                                <h4 class="price">Стоимость: 120 000</h4>
+                                <p class="h-info">
+                                    <span class="location">Минск</span>
+                                    <span class="location">-</span>
+                                    <span class="details">3 комнаты</span>
+                                    <span class="details">3 места</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="properties ftco-animate">
+                            <div class="img">
+                                <img src="/img/work-2.jpg" class="img-fluid" alt="Colorlib Template">
+                            </div>
+                            <div class="desc">
+                                <div class="text bg-primary d-flex text-center align-items-center justify-content-center"
+                                     style="height: 65px;width: 65px;">
+                                    <span>Аренда</span>
+                                </div>
+                                <div class="d-flex pt-5">
+                                    <h3><a href="/">Апартаменты</a></h3>
+                                </div>
+                                <h4 class="price">Стоимость: 120</h4>
+                                <p class="h-info">
+                                    <span class="location">Минск</span>
+                                    <span class="location">-</span>
+                                    <span class="details">3 комнаты</span>
+                                    <span class="details">3 места</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="properties ftco-animate">
+                            <div class="img">
+                                <img src="/img/work-3.jpg" class="img-fluid" alt="Colorlib Template">
+                            </div>
+                            <div class="desc">
+                                <div class="text bg-primary d-flex text-center align-items-center justify-content-center"
+                                     style="height: 65px;width: 65px;">
+                                    <span>Продажа</span>
+                                </div>
+                                <div class="d-flex pt-5">
+                                    <h3><a href="/">Апартаменты</a></h3>
+                                </div>
+                                <h4 class="price">Стоимость: 120 000</h4>
+                                <p class="h-info">
+                                    <span class="location">Минск</span>
+                                    <span class="location">-</span>
+                                    <span class="details">3 комнаты</span>
+                                    <span class="details">3 места</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="properties ftco-animate">
+                            <div class="img">
+                                <img src="/img/work-4.jpg" class="img-fluid" alt="Colorlib Template">
+                            </div>
+                            <div class="desc">
+                                <div class="text bg-primary d-flex text-center align-items-center justify-content-center"
+                                     style="height: 65px;width: 65px;">
+                                    <span>Продажа</span>
+                                </div>
+                                <div class="d-flex pt-5">
+                                    <h3><a href="/">Апартаменты</a></h3>
+                                </div>
+                                <h4 class="price">Стоимость: 120 000</h4>
+                                <p class="h-info">
+                                    <span class="location">Минск</span>
+                                    <span class="location">-</span>
+                                    <span class="details">3 комнаты</span>
+                                    <span class="details">3 места</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="properties ftco-animate">
+                            <div class="img">
+                                <img src="/img/work-5.jpg" class="img-fluid" alt="Colorlib Template">
+                            </div>
+                            <div class="desc">
+                                <div class="text bg-primary d-flex text-center align-items-center justify-content-center"
+                                     style="height: 65px;width: 65px;">
+                                    <span>Аренда</span>
+                                </div>
+                                <div class="d-flex pt-5">
+                                    <h3><a href="/">Апартаменты</a></h3>
+                                </div>
+                                <h4 class="price">Стоимость: 120</h4>
+                                <p class="h-info">
+                                    <span class="location">Минск</span>
+                                    <span class="location">-</span>
+                                    <span class="details">3 комнаты</span>
+                                    <span class="details">3 места</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-intro img" id="about-section" style="background-image: url(/img/bg_1.jpg);">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-9 text-center">
+                <h2>Выберите дом своей мечты</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid asperiores assumenda beatae
+                    consequuntur delectus deleniti est fugiat illo ipsam labore laborum maxime, molestias nobis odit
+                    quisquam ratione repellat, ut voluptatem?
+                </p>
+                <p class="mb-0"><a href="/" class="btn btn-white px-4 py-3">Поиск недвижимости</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-counter img ftco-section ftco-no-pt ftco-no-pb">
+    <div class="container">
+        <div class="row no-gutters d-flex">
+            <div class="col-md-6 col-lg-5 d-flex">
+                <div class="img d-flex align-self-stretch align-items-center"
+                     style="background-image:url(/img/about.jpg);">
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-7 px-lg-5 py-md-5">
+                <div class="py-md-5">
+                    <div class="row justify-content-start pb-3">
+                        <div class="col-md-12 heading-section ftco-animate p-4 p-lg-5">
+                            <h2 class="mb-4">Агентство недвижимости Stayhome</h2>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam, dolorem ducimus
+                                excepturi facere fugiat iusto maxime molestiae nemo, nesciunt nostrum obcaecati odio
+                                praesentium quis quos rem sed sequi, sit tempora.
+                            </p>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam, dolorem ducimus
+                                excepturi facere fugiat iusto maxime molestiae nemo, nesciunt nostrum obcaecati odio
+                                praesentium quis quos rem sed sequi, sit tempora.
+                            </p>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam, dolorem ducimus
+                                excepturi facere fugiat iusto maxime molestiae nemo, nesciunt nostrum obcaecati odio
+                                praesentium quis quos rem sed sequi, sit tempora.
+                            </p>
+
+                            <p>
+                                <a href="/" class="btn btn-primary py-3 px-4">Арендовать</a>
+                                <a href="/" class="btn btn-secondary py-3 px-4">Купить</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-services-2 bg-light" id="workflow-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 heading-section ftco-animate">
+                <h2 class="mb-4">Как это работает</h2>
+                <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+                <div class="media block-6 services text-center d-block pt-md-5 mt-md-5">
+                    <div class="icon justify-content-center align-items-center d-flex"><span>1</span></div>
+                    <div class="media-body p-md-3">
+                        <h3 class="heading mb-3">Выберите недвижимость</h3>
+                        <p class="mb-5">Far far away, behind the word mountains, far from the countries Vokalia and
+                            Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the
+                            coast of the Semantics, a large language ocean.</p>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex align-self-stretch ftco-animate mt-lg-5">
+                <div class="media block-6 services text-center d-block mt-lg-5 pt-md-5 pt-lg-4">
+                    <div class="icon justify-content-center align-items-center d-flex"><span>2</span></div>
+                    <div class="media-body p-md-3">
+                        <h3 class="heading mb-3">Оформите заявку</h3>
+                        <p class="mb-5">Far far away, behind the word mountains, far from the countries Vokalia and
+                            Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the
+                            coast of the Semantics, a large language ocean.</p>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block">
+                    <div class="icon justify-content-center align-items-center d-flex"><span>3</span></div>
+                    <div class="media-body p-md-3">
+                        <h3 class="heading mb-3">Ожидайте обработки заявки</h3>
+                        <p class="mb-5">Far far away, behind the word mountains, far from the countries Vokalia and
+                            Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the
+                            coast of the Semantics, a large language ocean.</p>
+                        <hr>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-intro img" id="hotel-section" style="background-image: url(/img/bg_4.jpg);">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-md-7">
+                <h2 class="mb-4">Выберите свой дом мечты</h2>
+                <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live
+                    the blind texts.</p>
+                <p class="mb-0"><a href="/" class="btn btn-white px-4 py-3">Поиск</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-agent" id="agent-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-12 heading-section text-center ftco-animate">
+                <h2 class="mb-4">Наши сотрудники</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="carousel-agent owl-carousel">
+                    <div class="item">
+                        <div class="agent">
+                            <div class="img">
+                                <img src="/img/team-1.jpg" class="img-fluid" alt="Colorlib Template">
+                                <div>
+                                    <h3>Менеджер</h3>
+                                </div>
+                            </div>
+                            <div class="desc pt-3">
+                                <div>
+                                    <h3><a href="/">Иванов</a></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="agent">
+                            <div class="img">
+                                <img src="/img/team-2.jpg" class="img-fluid" alt="Colorlib Template">
+                                <div>
+                                    <h3>Менеджер</h3>
+                                </div>
+                            </div>
+                            <div class="desc pt-3">
+                                <div>
+                                    <h3><a href="/">Иванов</a></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="agent">
+                            <div class="img">
+                                <img src="/img/team-3.jpg" class="img-fluid" alt="Colorlib Template">
+                                <div>
+                                    <h3>Менеджер</h3>
+                                </div>
+                            </div>
+                            <div class="desc pt-3">
+                                <div>
+                                    <h3><a href="/">Иванова</a></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="agent">
+                            <div class="img">
+                                <img src="/img/team-4.jpg" class="img-fluid" alt="Colorlib Template">
+                                <div>
+                                    <h3>Менеджер</h3>
+                                </div>
+                            </div>
+                            <div class="desc pt-3">
+                                <div>
+                                    <h3><a href="/">Иванова</a></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section testimony-section">
+    <div class="container">
+        <div class="row justify-content-center pb-3">
+            <div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+                <span class="subheading">Отзывы</span>
+                <h2 class="mb-4">Отзывы довольных клиентов</h2>
+            </div>
+        </div>
+        <div class="row ftco-animate justify-content-center">
+            <div class="col-md-12">
+                <div class="carousel-testimony owl-carousel ftco-owl">
+                    <div class="item">
+                        <div class="testimony-wrap text-center py-4 pb-5">
+                            <div class="user-img" style="background-image: url(/img/person_1.jpg)">
+                    <span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                            </div>
+                            <div class="text px-4 pb-5">
+                                <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia
+                                    and Consonantia, there live the blind texts.</p>
+                                <p class="name">Иванов</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="testimony-wrap text-center py-4 pb-5">
+                            <div class="user-img" style="background-image: url(/img/person_2.jpg)">
+                    <span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                            </div>
+                            <div class="text px-4 pb-5">
+                                <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia
+                                    and Consonantia, there live the blind texts.</p>
+                                <p class="name">Иванов</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="testimony-wrap text-center py-4 pb-5">
+                            <div class="user-img" style="background-image: url(/img/person_3.jpg)">
+                    <span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                            </div>
+                            <div class="text px-4 pb-5">
+                                <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia
+                                    and Consonantia, there live the blind texts.</p>
+                                <p class="name">Иванов</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="testimony-wrap text-center py-4 pb-5">
+                            <div class="user-img" style="background-image: url(/img/person_1.jpg)">
+                    <span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                            </div>
+                            <div class="text px-4 pb-5">
+                                <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia
+                                    and Consonantia, there live the blind texts.</p>
+                                <p class="name">Иванов</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="testimony-wrap text-center py-4 pb-5">
+                            <div class="user-img" style="background-image: url(/img/person_3.jpg)">
+                    <span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                            </div>
+                            <div class="text px-4 pb-5">
+                                <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia
+                                    and Consonantia, there live the blind texts.</p>
+                                <p class="name">Иванов</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section contact-section ftco-no-pb" id="contact-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5 pb-3">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Контакт</span>
+                <h2 class="mb-4">Свяжитесь с нами</h2>
+                <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+            </div>
+        </div>
+
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2351.694765002214!2d27.536123077656455!3d53.883854234369096!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46dbd13162d13f3b%3A0x9a5e9239cb7ae356!2z0JHQpiDQkNGP0LrRgQ!5e0!3m2!1sru!2sby!4v1732114649604!5m2!1sru!2sby"
+                height="450" class="w-100 mb-5 ftco-animate" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <div class="row block-9 mb-5">
+            <div class="col-md-7 order-md-last d-flex ftco-animate">
+                <form action="#" class="bg-light p-4 p-md-5 contact-form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Ваше Имя">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Ваша Электронная почта">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Тема">
+                    </div>
+                    <div class="form-group">
+                        <textarea name="" id="" cols="30" rows="7" class="form-control"
+                                  placeholder="Текст"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Отправить" class="btn btn-primary py-3 px-5">
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="col-md-5 d-flex">
+                <div class="row d-flex contact-info mb-5">
+                    <div class="col-md-12 ftco-animate">
+                        <div class="box p-2 px-3 bg-light d-flex">
+                            <div class="icon mr-3">
+                                <span class="icon-map-signs"></span>
+                            </div>
+                            <div>
+                                <h3 class="mb-3">Адрес</h3>
+                                <p>Минск, Беларусь</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 ftco-animate">
+                        <div class="box p-2 px-3 bg-light d-flex">
+                            <div class="icon mr-3">
+                                <span class="icon-phone2"></span>
+                            </div>
+                            <div>
+                                <h3 class="mb-3">Контакт</h3>
+                                <p><a href="/">+375 99 999 99 99</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 ftco-animate">
+                        <div class="box p-2 px-3 bg-light d-flex">
+                            <div class="icon mr-3">
+                                <span class="icon-paper-plane"></span>
+                            </div>
+                            <div>
+                                <h3 class="mb-3">Электронная почта</h3>
+                                <p><a href="/">stayhome@email.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 ftco-animate">
+                        <div class="box p-2 px-3 bg-light d-flex">
+                            <div class="icon mr-3">
+                                <span class="icon-globe"></span>
+                            </div>
+                            <div>
+                                <h3 class="mb-3">Сайт</h3>
+                                <p><a href="/">stayhome.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

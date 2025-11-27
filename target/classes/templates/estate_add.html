@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">Добавить</h1>
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a href="/estates">Назад</a></span>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+
+    <div th:if="${message}" class="d-flex justify-content-center ftco-animate">
+        <div class="alert alert-warning" role="alert">
+            <strong th:text="${message}"></strong>
+        </div>
+    </div>
+
+    <form action="/estates/add" method="post" enctype="multipart/form-data" class="row">
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Наименование</h4>
+            <input type="text" name="name" required class="form-control" minlength="1" maxlength="255">
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Адрес</h4>
+            <input type="text" name="address" required class="form-control" minlength="1" maxlength="255">
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Фото</h4>
+            <input type="file" name="img" required class="form-control" accept="image/*">
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Дополнительные фото (опционально)</h4>
+            <input type="file" name="imgs" class="form-control" accept="image/*" multiple>
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Категория</h4>
+            <select name="category" class="form-control">
+                <option th:each="i : ${estateCategories}" th:value="${i}" th:label="${i.name}"></option>
+            </select>
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Тип ремонта</h4>
+            <select name="repair" class="form-control">
+                <option th:each="i : ${estateRepairs}" th:value="${i}" th:label="${i.name}"></option>
+            </select>
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Статус</h4>
+            <select name="status" class="form-control">
+                <option th:each="i : ${estateStatuses}" th:value="${i}" th:label="${i.name}"></option>
+            </select>
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Стоимость</h4>
+            <input type="number" name="price" required class="form-control" min="0.01" step="0.01" max="1000000">
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Количество комнат</h4>
+            <input type="number" name="room" required class="form-control" min="1" step="1" max="100">
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Количество мест</h4>
+            <input type="number" name="seat" required class="form-control" min="1" step="1" max="100">
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Год постройки</h4>
+            <input type="number" name="year" required class="form-control" min="1900" step="1" max="2100">
+        </div>
+        <div class="col-12 col-lg-6 mb-2 ftco-animate">
+            <h4 class="m-0">Телефон для консультации</h4>
+            <input type="text" name="tel" required class="form-control" minlength="1" maxlength="255">
+        </div>
+        <div class="col-12 mb-2 ftco-animate">
+            <h4 class="m-0">Описание</h4>
+            <textarea name="description" required class="form-control" minlength="1" maxlength="5000"></textarea>
+        </div>
+        <div class="col-12 mb-2 ftco-animate">
+            <button type="submit" class="btn btn-primary w-100">Добавить</button>
+        </div>
+    </form>
+
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

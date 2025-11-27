@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">Заявки</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-properties" id="properties-section">
+    <div class="container-fluid px-md-5">
+        <div class="row">
+
+            <div th:each="i : ${orderings}" class="col-lg-4 col-xl-3">
+                <div class="properties ftco-animate">
+                    <div class="img d-flex align-items-center" style="height: 500px">
+                        <img th:src="${i.estate.img}" class="img-fluid" alt="img">
+                    </div>
+                    <div class="desc">
+                        <div class="text bg-primary d-flex text-center align-items-center justify-content-center"
+                             style="height: 65px;width: 65px;">
+                            <span th:text="${i.estate.status.name}"></span>
+                        </div>
+                        <div class="d-flex pt-5">
+                            <div>
+                                <h3><a th:href="${'/estates/' + i.estate.id}" th:text="${i.estate.name}"></a></h3>
+                            </div>
+                        </div>
+                        <h4 class="price" th:text="${'Сумма: ' + i.sum}"></h4>
+                        <h5 th:text="${'Статус: ' + i.status.name}"></h5>
+                        <h5 th:if="${role == 'MANAGER'}" th:text="${'Пользователь: ' + i.owner.username}"></h5>
+                        <div th:if="${i.estate.status.name() == 'RENT'}">
+                            <h5 th:text="${'Начало: ' + i.date}"></h5>
+                            <h5 th:text="${'Длительность: ' + i.days}"></h5>
+                        </div>
+
+                        <div th:if="${role == 'MANAGER' and i.status.name() == 'WAITING'}">
+                            <a th:href="${'/orderings/' + i.id + '/confirmed'}" class="btn btn-success w-100 mt-2">Подтвердить</a>
+                            <a th:href="${'/orderings/' + i.id + '/rejected'}" class="btn btn-warning w-100 mt-2">Отказать</a>
+                        </div>
+
+                        <a th:if="${role == 'USER' and i.status.name() == 'CONFIRMED' and i.estate.condition.name() == 'RENTED'}"
+                           th:href="${'/orderings/' + i.id + '/checkout'}"
+                           class="btn btn-success w-100 mt-2">Выселиться</a>
+
+                        <a th:if="${i.estate.status.name() == 'RENT' and (i.status.name() == 'CONFIRMED' || i.status.name() == 'CHECKOUT')}"
+                           th:href="${'/orderings/' + i.id + '/rent'}" class="btn btn-primary w-100 mt-2">Договор</a>
+                        <a th:if="${i.estate.status.name() == 'SELL' and i.status.name() == 'CONFIRMED'}"
+                           th:href="${'/orderings/' + i.id + '/sell'}" class="btn btn-primary w-100 mt-2">Договор</a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

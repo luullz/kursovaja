@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread" th:text="${estate.name}"></h1>
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a href="/estates">Назад</a></span>
+                    <span th:if="${role == 'MANAGER'}" class="mr-2">/</span>
+                    <span th:if="${role == 'MANAGER'}" class="mr-2"><a th:href="${'/estates/' + estate.id + '/update'}">Обновить</a></span>
+                    <span th:if="${role == 'MANAGER'}" class="mr-2">/</span>
+                    <span th:if="${role == 'MANAGER'}" class="mr-2"><a th:href="${'/estates/' + estate.id + '/delete'}">Удалить</a></span>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-services-2">
+    <div class="container">
+
+        <div class="row property-wrap mb-5">
+            <div class="col-md-6 d-flex ftco-animate">
+                <div class="img align-self-stretch" th:style="${estate.imgBackground}"></div>
+            </div>
+            <div class="col-md-6 ftco-animate py-5">
+                <div class="text py-5 pl-md-5">
+
+                    <div th:if="${role == 'USER' and estate.condition.name() == 'ACTIVE'}">
+                        <div th:if="${estate.status.name() == 'SELL'}">
+                            <a th:href="${'/estates/' + estate.id + '/ordering/sell'}"
+                               class="btn btn-primary w-100 mt-2">Оформить заявку на покупку</a>
+                            <hr>
+                        </div>
+                        <div th:if="${estate.status.name() == 'RENT'}">
+                            <form th:action="${'/estates/' + estate.id + '/ordering/rent'}" method="post">
+                                <h5>Дата начала аренды</h5>
+                                <input type="date" name="date" required class="form-control">
+                                <h5>Длительность аренды</h5>
+                                <input type="number" name="days" required class="form-control" min="1" step="1"
+                                       max="100">
+                                <button type="submit" class="btn btn-primary w-100 mt-2">Оформить заявку на аренду
+                                </button>
+                            </form>
+                            <hr>
+                        </div>
+                    </div>
+
+                    <h3 th:text="${estate.name}"></h3>
+                    <h4 class="price" th:text="${'Стоимость: ' + estate.price}"></h4>
+                    <p th:text="${estate.description}"></p>
+                </div>
+            </div>
+        </div>
+
+        <table class="table ftco-animate">
+            <tbody>
+
+            <tr>
+                <th scope="row">Адрес</th>
+                <td><p th:text="${estate.address}"></p></td>
+            </tr>
+            <tr>
+                <th scope="row">Категория</th>
+                <td><p th:text="${estate.category.name}"></p></td>
+            </tr>
+            <tr>
+                <th scope="row">Тип ремонта</th>
+                <td><p th:text="${estate.repair.name}"></p></td>
+            </tr>
+            <tr>
+                <th scope="row">Статус</th>
+                <td><p th:text="${estate.status.name}"></p></td>
+            </tr>
+            <tr>
+                <th scope="row">Количество комнат</th>
+                <td><p th:text="${estate.room}"></p></td>
+            </tr>
+            <tr>
+                <th scope="row">Количество мест</th>
+                <td><p th:text="${estate.seat}"></p></td>
+            </tr>
+            <tr>
+                <th scope="row">Год постройки</th>
+                <td><p th:text="${estate.year}"></p></td>
+            </tr>
+            <tr>
+                <th scope="row">Телефон для консультации</th>
+                <td><p th:text="${estate.tel}"></p></td>
+            </tr>
+
+            </tbody>
+        </table>
+
+        <div class="row">
+            <div th:each="i : ${estate.imgsImg}" class="col-12 col-lg-6 col-xl-4">
+                <div class="properties ftco-animate">
+                    <div class="img d-flex align-items-center" style="height: 500px">
+                        <img th:src="${i}" class="img-fluid" alt="img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

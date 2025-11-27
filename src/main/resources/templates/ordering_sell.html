@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">ДОГОВОР КУПЛИ-ПРОДАЖИ НЕДВИЖИМОСТИ</h1>
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a href="/orderings">Назад</a></span>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-properties" id="properties-section">
+    <div class="container px-md-5 text-dark">
+
+        <button type="button" class="btn btn-primary w-100 mb-5" onclick="generatePDF()">Сформировать PDF</button>
+
+        <div id="generatePDF" class="p-3">
+
+            <p class="lead m-0">
+                ДОГОВОР КУПЛИ-ПРОДАЖИ НЕДВИЖИМОСТИ г. _____________ «» __________ 20 г.
+            </p>
+            <p class="lead m-0">
+                Продавец: _____________ (ФИО) Паспорт: _____________ Адрес: _____________
+            </p>
+            <p class="lead m-0">
+                Покупатель: _____________ (ФИО) Паспорт: _____________ Адрес: _____________
+            </p>
+            <p class="lead m-0">
+                Предмет договора: Продавец передает в собственность Покупателю недвижимое имущество:
+            </p>
+            <p class="lead m-0">
+                Тип ремонта: <span th:text="${ordering.estate.repair.name}"></span>
+            </p>
+            <p class="lead m-0">
+                Адрес: <span th:text="${ordering.estate.address}"></span>
+            </p>
+            <p class="lead m-0">
+                Количество комнат: <span th:text="${ordering.estate.room}"></span> кв.м
+            </p>
+            <p class="lead m-0">
+                Кадастровый номер: <span th:text="${ordering.id}"></span>
+            </p>
+            <p class="lead m-0">
+                Цена и порядок расчетов: Стоимость недвижимости составляет <span th:text="${ordering.estate.price}"></span>
+                рублей. Оплата производится _____________ (наличным/безналичным способом) в срок до «» __________ 20 г.
+            </p>
+            <p class="lead m-0">
+                Обязательства сторон:
+            </p>
+            <p class="lead m-0">
+                Продавец гарантирует, что недвижимость принадлежит ему на законных основаниях и не имеет обременений.
+            </p>
+            <p class="lead m-0">
+                Покупатель обязуется оплатить указанную сумму и принять недвижимость по акту приема-передачи.
+            </p>
+            <p class="lead m-0">
+                Стороны подтверждают, что ознакомлены с условиями договора и согласны с ними.
+            </p>
+            <p class="lead m-0">
+                Подписи сторон: Продавец: ______________ Покупатель: ______________
+            </p>
+            <p class="lead m-0">
+                Компания ООО StayHome подтверждает участие в сделке и готовность сопровождать процесс оформления.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    function generatePDF() {
+        html2pdf(document.getElementById('generatePDF'));
+    }
+</script>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

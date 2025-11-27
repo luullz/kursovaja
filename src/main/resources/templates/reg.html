@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">Регистрация</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+
+    <div th:if="${message}" class="d-flex justify-content-center ftco-animate">
+        <div class="alert alert-warning" role="alert">
+            <strong th:text="${message}"></strong>
+        </div>
+    </div>
+
+    <div class="row d-flex justify-content-center ftco-animate">
+        <div class="col-12 col-lg-6">
+            <form action="/reg" method="post">
+                <input type="text" name="username" required class="form-control mb-2" minlength="1" maxlength="255" placeholder="Логин">
+                <input type="password" name="password" required class="form-control mb-2" minlength="1" maxlength="255" placeholder="Пароль">
+                <button type="submit" class="btn btn-primary w-100">Регистрация</button>
+            </form>
+        </div>
+    </div>
+
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

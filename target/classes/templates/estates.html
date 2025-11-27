@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">Недвижимость</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-properties" id="properties-section">
+    <div class="container-fluid px-md-5">
+        <div class="row">
+
+            <div class="col-lg-3 pr-lg-4">
+                <div class="search-wrap">
+                    <a th:if="${role == 'MANAGER'}" href="/estates/add"
+                       class="btn btn-outline-primary w-100 mb-2 ftco-animate">Добавить</a>
+                    <h3 class="mb-2 ftco-animate">Поиск</h3>
+                    <form action="/estates/filter" method="get" class="search-property">
+                        <div class="row">
+                            <div class="col-md-12 align-self-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <a href="/estates" class="btn btn-info w-100">Сбросить поиск</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="text" class="form-control" placeholder="Наименование" name="name"
+                                               th:value="${name}">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="text" class="form-control" placeholder="Адрес" name="address"
+                                               th:value="${address}">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="number" class="form-control"
+                                               placeholder="Минимальное количество комнат" name="roomMin"
+                                               th:value="${roomMin}" min="1" step="1" max="100">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="number" class="form-control"
+                                               placeholder="Максимальное количество комнат" name="roomMax"
+                                               th:value="${roomMax}" min="1" step="1" max="100">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="number" class="form-control"
+                                               placeholder="Минимальное количество мест" name="seatMin"
+                                               th:value="${seatMin}" min="1" step="1" max="100">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="number" class="form-control"
+                                               placeholder="Максимальное количество мест" name="seatMax"
+                                               th:value="${seatMax}" min="1" step="1" max="100">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="number" class="form-control" placeholder="Минимальная цена"
+                                               name="priceMin" th:value="${priceMin}" min="0.01" step="0.01"
+                                               max="1000000">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="number" class="form-control" placeholder="Максимальная цена"
+                                               name="priceMax" th:value="${priceMax}" min="0.01" step="0.01"
+                                               max="1000000">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-items-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <select name="status" class="form-control">
+                                            <option th:each="i : ${estateStatuses}" th:value="${i}" th:label="${i.name}"
+                                                    th:selected="${status == i}"></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 align-self-end ftco-animate">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <button type="submit" class="btn btn-primary w-100">Поиск</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="row">
+
+                    <div th:each="i : ${estates}" class="col-12 col-lg-6 col-xl-4">
+                        <div class="card card-body ftco-animate mb-2">
+                            <div class="properties ">
+                                <div class="img d-flex align-items-center" style="height: 500px">
+                                    <img th:src="${i.img}" class="img-fluid" alt="img">
+                                </div>
+                                <div class="desc">
+                                    <div class="text bg-primary d-flex text-center align-items-center justify-content-center"
+                                         style="height: 65px;width: 65px;">
+                                        <span th:text="${i.status.name}"></span>
+                                    </div>
+                                    <div class="d-flex pt-5">
+                                        <h3><a th:href="${'/estates/' + i.id}" th:text="${i.name}"></a></h3>
+                                    </div>
+                                    <h4 class="price" th:text="${'Стоимость: ' + i.price}"></h4>
+                                    <p class="h-info">
+                                        <span class="location" th:text="${i.address}"></span>
+                                        <span class="location">-</span>
+                                        <span class="details" th:text="${i.room + ' комнат(а/ы)'}"></span>
+                                        <span class="details" th:text="${i.seat + ' мест(о/а)'}"></span>
+                                    </p>
+                                    <h5 th:text="${'Состояние: ' + (i.condition != null ? i.condition.name : 'Не указано')}"></h5>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>

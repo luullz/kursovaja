@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<div th:insert="blocks/head"></div>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:insert="blocks/nav"></div>
+
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/img/bg_3.jpg');"
+         data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-4">
+                <h1 class="mb-3 bread">Отзывы</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+
+    <form th:if="${role == 'USER'}" action="/reviews/add" method="post" class="ftco-animate mb-5">
+        <textarea name="text" required class="form-control mb-2" minlength="1" maxlength="5000" placeholder="Напишите отзыв"></textarea>
+        <button type="submit" class="btn btn-primary w-100">Добавить</button>
+    </form>
+
+    <div th:each="i : ${reviews}" class="comment-body ftco-animate">
+        <h3 th:text="${i.owner.username}"></h3>
+        <div class="meta" th:text="${i.date}"></div>
+        <p th:text="${i.text}"></p>
+    </div>
+
+</section>
+
+<div th:insert="blocks/footer"></div>
+
+</body>
+
+</html>
